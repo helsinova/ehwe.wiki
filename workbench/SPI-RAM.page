@@ -1,0 +1,26 @@
+#SPI-RAM
+
+This workbench shows how to use the API ``STM32F10x StdPeriph Lib`` with the
+SPI RAM ``23LCV1024``
+
+
+Documents:
+
+* [23LCV1024.pdf](23LCV1024.pdf) **(FS LINK)**
+* Inspiration from BP [23K256_32K_serial_RAM](http://dangerousprototypes.com/docs/23K256_32K_serial_RAM)
+
+*Note: ``FS links`` will be broken as they point to content into the
+workbench if the workbench has some other content (normal).*
+
+This workbench makes use of the ``ehwe`` option cascading. To run it you may
+for example do:
+
+```bash
+./ehwe -d spi:1:bp:master:/dev/ttyUSB0 -v warning  -- \
+	-x1 "Hohoho, santa is comming"
+```
+
+##Options and arguments
+
+* Option ``-x``: Number of times pattern is repeated
+* Arg ``#1``: Pattern (string)
