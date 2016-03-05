@@ -2,23 +2,44 @@
 format: Markdown
 ...
 
-# Welcome to ``etrace``
+# Welcome to ``ehwe`` - **Embedded Workbench**
 
-``etrace`` is a Linux user-space daemon companion to ftrace that:
+ **Embedded Workbench** or ``ehwe``, which is short for **E**mbedded **HW**
+ **E**mulator, allows you to code using deeply embedded API on a Linux
+ machine using HW-interfaces like ``BusPirate`` and the likes and mapping
+ them to *embedded-HAL API* like ``STM32F10x StdPeriph``
 
-* Sets up ftrace events
-* Filters (of what you don't want)
-    * for certain processes and their threads
-* Operates for a certain amount of time, then empties the catch (ftrace buffer) and writes it to file.
+ The main idea is simple:
 
-It should work on most Linux-system, but was primarily developed for Android-Linux as Android-Linux has different view on tracing than many other communities and use event-tracing exclusively (i.e. ftrace is active but the only available tracer is **nop**).
+* Many *HW-interfaces* to be accessed by
+* Many *embedded-HAL* API:s
+* Mapping is soft and binding API:s to HW is done in runtime using command
+  line options.
+* All embedded code is in a separate gitmodule in the directory
+  ``src/embedded`` which should compile and run without any change on either
+  ``ehwe`` or target.
 
-## Manpage
-View/edit manpage [here](interactive-help)
+## Currently supported *HAL APIs*
+* STM32F10x_StdPeriph_Lib_V3.5.0
+
+## Currently supported *HW-interfaces*
+* Bus Pirate v3a / v5.10
+```
+Firmware v5.10 (r559)  Bootloader v4.4
+DEVID:0x0447 REVID:0x3046 (24FJ64GA002 B8)
+```
+
+## Important sub-pages
+*Note: Some of the sub-pages are links outside of the wiki-git. If links
+don't work you may need to upgrade/tweak your installation of ``gitit``*
+
+* View/edit [man-page](interactive-help) **(LINK)**
+* This level [README]() **(LINK)**
+* Project [README](README_project) **(LINK)**
 
 ## Build
 
-``etrace`` build-system is based on CMake, with all it's blessings and flaws.
+``ehwe`` build-system is based on CMake, with all it's blessings and flaws.
 
 * For a local build (recommended method):
 ```bash
@@ -28,12 +49,23 @@ cmake ../
 ccmake .         #Adjust settings. Optional
 make -j$(cat /proc/cpuinfo | grep processor | wc -l)
 ```
-*The name of the build-directory is not important, just make sure it differs from other buld-directories if you have more than one builds, which for this project you'd typically have.*
+*The name of the build-directory is not important, just make sure it differs
+from other buld-directories if you have more than one builds, which for this
+project you'd typically have.*
 
 
-For cross-compiling you need so called *tool-chain* files. In this project there is one such available ``Android.cmake``, but normally these are external components.
+For cross-compiling you need so called *tool-chain* files. In this project
+there is one such available ``Android.cmake``, but normally these are
+external components.
 
-``Android.cmake`` is generic and can be used for any ARM-based Linux system. Actually any Linux-system if you also tweak the ``TRIPLET_PREFIX`` in the file. What you need to take special note about is the ``CMAKE_SYSROOT`` variable. This expands to ``SYSROOT`` and need to correspond to where your systems headers and library-files are stored on your build-host. For the simple case the X-tools have a default. But or Android, this is the part of the NDK and must defined explicitly. It usually looks something like the following:
+``Android.cmake`` is generic and can be used for any ARM-based Linux system.
+Actually any Linux-system if you also tweak the ``TRIPLET_PREFIX`` in the
+file. What you need to take special note about is the ``CMAKE_SYSROOT``
+variable. This expands to ``SYSROOT`` and need to correspond to where your
+systems headers and library-files are stored on your build-host. For the
+simple case the X-tools have a default. But or Android, this is the part of
+the NDK and must defined explicitly. It usually looks something like the
+following:
 
 ```
 $SOME_NDK_PATH/platforms/android-NN/arch-arm
