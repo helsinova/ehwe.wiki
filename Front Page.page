@@ -37,6 +37,7 @@ don't work you may need to upgrade/tweak your installation of ``gitit``*
 * This level [README]() **(LINK)**
 * Project [README](README_project) **(LINK)**
 * ``BusPirate`` [RAW SPI](external/bp_raw_spi.pdf)
+    * [original](http://dangerousprototypes.com/docs/SPI_\(binary\))
 
 ## Build
 
