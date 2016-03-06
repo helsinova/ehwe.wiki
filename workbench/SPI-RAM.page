@@ -20,13 +20,45 @@ workbench. This will happen if the workbench has some other content
 * [23A256_23K256.pdf](23A256_23K256.pdf) **(FS LINK)**.
 
 This is the original chip (discontinued) which the BusPirate's demo is based
-upon. Logically it differs from 23LCV1024:
+upon.
 
-* 23A256 vs. 23LCV1024
+* Logically 23A256 differs from 23LCV1024 as follows:
     * Smaller size: 32KB instead of 128KB
     * Status register, bit #1 (HOLD). This bit doesn't exist on 23LCV1024
+    * Consequently all commands involving an adress need **3** bytes,
+      not **2**. This is **IMPORTANT**
+    * Default mode of operation is already *Sequential Operation*. No need
+      to alter this register i.o.w. (but we'll do it anyways bust to make sure).
 
-##Run-example
+##BusPirate console commands
+This section is the *23K256_32K_serial_RAM* example with the differences applied.
+Replies are stripped away for easy copy and paste. For full session see:
+[BusPirate console Session example]()
+
+###Setup
+*Note:Blank lines are \<Enter\>*
+```
+#
+m
+5
+4
+
+
+
+2
+```
+
+###Test
+```
+W
+A
+[1 0x40]
+[5 r]
+[0x02 0 0 0 5 6 7 8 9 10 11 12 13]
+[0x03 0 0 0 r:9]
+```
+
+##Run-example with ``ehwe``
 This workbench makes use of the ``ehwe`` option cascading. To run it you may
 for example do:
 
