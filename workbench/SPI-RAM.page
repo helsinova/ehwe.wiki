@@ -67,7 +67,7 @@ for example do:
 	-x1 "Hohoho, santa is comming"
 ```
 
-##Options and arguments
+###Options and arguments
 
 * Option ``-x N``: Where ``N`` is the number of times pattern is consecutively repeated writing.
 * ``Arg #1``: Pattern (string). The pattern to write in SPI-RAM
