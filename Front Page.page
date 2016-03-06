@@ -9,7 +9,7 @@ format: Markdown
  machine using HW-interfaces like ``BusPirate`` and the likes and mapping
  them to *embedded-HAL API* like ``STM32F10x StdPeriph``
 
- The main idea is simple:
+ The main idea is simply:
 
 * Many *HW-interfaces* to be accessed by
 * Many *embedded-HAL* API:s
@@ -36,8 +36,7 @@ don't work you may need to upgrade/tweak your installation of ``gitit``*
 * View/edit [man-page](interactive-help) **(LINK)**
 * This level [README]() **(LINK)**
 * Project [README](README_project) **(LINK)**
-* ``BusPirate`` [RAW SPI](external/bp_raw_spi.pdf)
-    * [original](http://dangerousprototypes.com/docs/SPI_\(binary\))
+* ``BusPirate`` [RAW SPI](external/bp_raw_spi.pdf) (or [original](http://dangerousprototypes.com/docs/SPI_\(binary\)))
 * [workbench](workbench/workbench)
 
 ## Build
