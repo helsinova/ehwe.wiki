@@ -4,14 +4,29 @@ This workbench shows how to use the API ``STM32F10x StdPeriph Lib`` with the
 SPI RAM ``23LCV1024``
 
 
-Documents:
+##Documents:
+
+*Note: ``FS links`` may be broken as they point to content into the
+workbench. This will happen if the workbench has some other content
+(which is normal).*
+
+### Up to date
 
 * [23LCV1024.pdf](23LCV1024.pdf) **(FS LINK)**
 * Inspiration from BP [23K256_32K_serial_RAM](http://dangerousprototypes.com/docs/23K256_32K_serial_RAM)
 
-*Note: ``FS links`` will be broken as they point to content into the
-workbench if the workbench has some other content (normal).*
+### Other
 
+* [23A256_23K256.pdf](23A256_23K256.pdf) **(FS LINK)**.
+
+This is the original chip (discontinued) which the BusPirate's demo is based
+upon. Logically it differs from 23LCV1024:
+
+* 23A256 vs. 23LCV1024
+    * Smaller size: 32KB instead of 128KB
+    * Status register, bit #1 (HOLD). This bit doesn't exist on 23LCV1024
+
+##Run-example
 This workbench makes use of the ``ehwe`` option cascading. To run it you may
 for example do:
 
@@ -22,5 +37,5 @@ for example do:
 
 ##Options and arguments
 
-* Option ``-x``: Number of times pattern is repeated
-* Arg ``#1``: Pattern (string)
+* Option ``-x N``: Where ``N`` is the number of times pattern is consecutively repeated writing.
+* ``Arg #1``: Pattern (string). The pattern to write in SPI-RAM
