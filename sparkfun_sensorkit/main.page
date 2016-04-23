@@ -1,0 +1,59 @@
+# SparkFun Sensor Kit
+
+This document describes the sensors from Sensor Kit from Sparkfun.
+
+Part number: ``DEV-12797``
+
+* [product page](https://www.sparkfun.com/products/12797)
+* [Bus Pirate I2C](http://dangerousprototypes.com/docs/I2C)
+* [Bus Pirate I2C guide (old)](http://dangerousprototypes.com/bus-pirate-manual/i2c-guide/)
+
+## I2C pinout for the Bus Pirate socket:
+
+Schematic:
+
+![](pinout_sch.png)
+
+Board (SparkFun):
+
+<a href="Bp-cable-color-hk.png">
+  <img src="Bp-cable-color-hk.png" alt="Sparkfun Pinout gif" style="width:600px;height:300px;border:0">
+</a></br>
+*Note: Mirrored compared compared to above schematic. Also note that the
+key-notch **points inwards** on ``Dangerous Prototype's Buspirate``, i.e.
+the whole connector is rotated 180 compared to ``SparFun's``. Always
+use the key-notch to orientate the pins, which works for all versions*
+
+
+Table of pins we'll use:
+
+| Pin# | Name   | Dir | Circuit Description  |
+|:---- | ------ |:---:|:-------------------- |
+| 3    | MOSI   | ↔   | SDA - Serial Data    |
+| 4    | CLK    | →   | SCL - Serial Clock   |
+| 10   | GND    | ⏚   | GND - Signal Ground  |
+| 9    | 3v3    | P   | SWV33 - Power (switch able)|
+| 5    | AUX    | →   | AUX1 - Alternative Power (switch able)|
+
+## i2c sensors
+
+### Triple Axis Magnetometer Breakout - HMC5883L
+
+Part number: ``SEN-10530``
+
+External resources:
+
+* [product page](https://www.sparkfun.com/products/10530)
+* [Youtube video](https://www.youtube.com/watch?v=sBKHdt0OdPg)
+* [Github Audrino](https://github.com/sparkfun/Triple_Axis_Magnetometer-HMC5883L/tree/V_1.2)
+* [Reading an HMC5883](http://www.ke8p.us/equipment/reading-an-hmc5883)
+
+Local resources:
+
+* [Breakout board](SparkFun_HMC5883L_Breakout_v12a.pdf)
+* [TRM](HMC5883L-FDS.pdf)
+
+Workbench location:
+
+Included in the public domain project ``ehwe_SPIRAM.git`` under the
+branch-name ``i2c_magnetometer``.
