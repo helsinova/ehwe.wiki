@@ -21,8 +21,7 @@ Board (SparkFun):
 </a></br>
 *Note: Mirrored compared compared to above schematic. Also note that the
 key-notch **points inwards** on ``Dangerous Prototype's Buspirate``, i.e.
-the whole connector is rotated 180 compared to ``SparFun's``. Always
-use the key-notch to orientate the pins, which works for all versions*
+the whole connector is rotated 180 compared to ``SparFun's``.
 
 
 Table of pins we'll use:
