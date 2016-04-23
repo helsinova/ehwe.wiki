@@ -33,8 +33,21 @@ Table of pins we'll use:
 | 10   | GND    | ⏚   | GND - Signal Ground  |
 | 9    | 3v3    | P   | SWV33 - Power (switch able)|
 | 5    | AUX    | →   | AUX1 - Alternative Power (switch able)|
+| 6    | VPU    | ←   | VEXTERN - Voltage to pull-up grid|
 
-## i2c sensors
+## I2C sensors
+
+Prerequisites:
+
+``SDA`` and ``SCL`` **need pull-up resistors** to operate directly with the
+``BusPirate``. This can be acieved either by connecting external pull-up
+resistors of 10K to each pin or by following this guide:
+
+* [BP built-in pull-up's](http://dangerousprototypes.com/docs/Practical_guide_to_Bus_Pirate_pull-up_resistors)
+
+I.e. for BP with HW version < 4, ``AUX`` pin can be connected to ``VPU`` and
+pull-up enabled/disabled using the ``A``/``a`` command. Pins are located
+conveniently opposite of each other which fits perfectly for a jumper.
 
 ### Triple Axis Magnetometer Breakout - HMC5883L
 
@@ -60,6 +73,7 @@ branch-name ``i2c_magnetometer``.
 #### Session example
 
 Using BusPirate console
+auxiliary
 
 ```
 m <-- for menu
@@ -67,6 +81,8 @@ m <-- for menu
 3 <-- for 100KHz
 
 I2C>W <-- Switch-on 3v3 power
+I2C>A <-- Switch-on 3v3 auxiliary pin to supply pull-up grid (optional)
+I2C>P <-- Enable pull-ups (optional)
 I2C>(1) <-- I2C Address Search
 Searching I2C address space. Found devices at:
 0x3C(0x1E W) 0x3D(0x1E R)
@@ -98,3 +114,6 @@ READ: 0xFF ACK 0xFD ACK 0xFF ACK 0x98 ACK 0x00 ACK 0x5F
 NACK
 I2C STOP BIT
 ```
+
+*Note: **optional** above applies for if you use external pull-up resistors.
+I.e. if you don't have a jumper between ``AUX``-pin (#5) and ``VPU``-pin (#6).*
