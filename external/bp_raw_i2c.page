@@ -130,17 +130,17 @@ read data is returned from the buffer, be aware that the write buffer is
 re-used as the read buffer, as such any write data needs to be re-loaded
 if the command is re-executed.
 
-  : Write then read command format
+**Write then read command format**
 
-  command (1byte)   |  number of write bytes (2bytes)  |  number of read bytes (2bytes)  |  bytes to write (0-4096bytes)
-  ----------------- | -------------------------------- | ------------------------------- | ------------------------------
+    command (1byte)   |  number of write bytes (2bytes)  |  number of read bytes (2bytes)  |  bytes to write (0-4096bytes)
+    ----------------- | -------------------------------- | ------------------------------- | ------------------------------
 
-  : Write then read command format
+**Write then read command format**
 
-  success/0x01 (1byte)   | bytes read from I2C (0-4096bytes)
-  ---------------------- | -----------------------------------
+    success/0x01 (1byte)   | bytes read from I2C (0-4096bytes)
+    ---------------------- | -----------------------------------
 
-  : Return data format
+**Return data format**
 
 1.  First send the **write then read** command (0x08)
 2.  The next two bytes (High8/Low8) set the number of bytes to write (0
