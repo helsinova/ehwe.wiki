@@ -53,6 +53,9 @@ External:
 * Good read about [embedded buses](https://learn.sparkfun.com/tutorials/i2c)
   courtesy Sparkfun.
 * BusPirate [schematics](http://dangerousprototypes.com/docs/Bus_Pirate_schematic_and_partlist)
+* BusPirate Binary modes:
+    * [SPI](http://dangerousprototypes.com/docs/SPI_\(binary\))
+    * [I2C](http://dangerousprototypes.com/docs/I2C_\(binary\))
 
 ## Build
 
