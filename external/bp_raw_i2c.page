@@ -74,7 +74,7 @@ Sniffed traffic is encoded according to the table above. Data bytes are
 escaped with the '\\' character. Send a single byte to exit, Bus Pirate
 responds 0x01 on exit.
 
-===0001xxxx – Bulk I2C write, send 1-16 bytes (0=1byte!)===
+### 0001xxxx – Bulk I2C write, send 1-16 bytes (0=1byte!)
 
 Bulk I2C allows multi-byte writes. The Bus Pirate expects xxxx+1 data
 bytes. Up to 16 data bytes can be sent at once. Note that 0000 indicates
@@ -83,7 +83,7 @@ bytes. Up to 16 data bytes can be sent at once. Note that 0000 indicates
 BP replies 0×01 to the bulk I2C command. After each data byte the Bus
 Pirate returns the ACK (0x00) or NACK (0x01) bit from the slave device.
 
-===0100wxyz – Configure peripherals w=power, x=pullups, y=AUX, z=CS===
+### 0100wxyz – Configure peripherals w=power, x=pullups, y=AUX, z=CS
 
 Enable (1) and disable (0) Bus Pirate peripherals and pins. Bit w
 enables the power supplies, bit x toggles the on-board pull-up
@@ -96,7 +96,7 @@ is always a normal pin output (0=GND, 1=3.3volts).
 
 Due to a typo this was previously command 0110.''
 
-===010100xy - Pull up voltage select (BPV4 only)- x=5v y=3.3v===
+### 010100xy - Pull up voltage select (BPV4 only)- x=5v y=3.3v
 
 -   Unimplemented yet.
 
@@ -106,8 +106,7 @@ while 01010001 connects VEXTERN to the 3.3V rail (and disconnects 5V).
 everything was set right, and 0x00 if voltage was present on the VEXTERN
 pin, in this case no connection will be made.
 
-===011000xx - Set I2C speed, 3=\~400kHz, 2=\~100kHz, 1=\~50kHz, 0=\~5kHz
-(updated in v4.2 firmware)===
+### 011000xx - Set I2C speed, 3=\~400kHz, 2=\~100kHz, 1=\~50kHz, 0=\~5kHz (updated in v4.2 firmware)
 <span style="text-decoration: line-through;">*0110000x - Set I2C speed,
 1=high (50kHz) 0=low (5kHz)*</span>
 
@@ -131,13 +130,15 @@ read data is returned from the buffer, be aware that the write buffer is
 re-used as the read buffer, as such any write data needs to be re-loaded
 if the command is re-executed.
 
-  command (1byte)   number of write bytes (2bytes)   number of read bytes (2bytes)   bytes to write (0-4096bytes)
-  ----------------- -------------------------------- ------------------------------- ------------------------------
+  : Write then read command format
+
+  command (1byte)   |  number of write bytes (2bytes)  |  number of read bytes (2bytes)  |  bytes to write (0-4096bytes)
+  ----------------- | -------------------------------- | ------------------------------- | ------------------------------
 
   : Write then read command format
 
-  success/0x01 (1byte)   bytes read from I2C (0-4096bytes)
-  ---------------------- -----------------------------------
+  success/0x01 (1byte)   | bytes read from I2C (0-4096bytes)
+  ---------------------- | -----------------------------------
 
   : Return data format
 
@@ -195,14 +196,14 @@ Bus Pirate-----&gt;PC
 Provides extended use of AUX pin. Requires one command byte. Bus Pirate
 acknowledges 0x01.
 
-  Command   Function
-  --------- -------------
-  0x00      AUX/CS low
-  0x01      AUX/CS high
-  0x02      AUX/CS HiZ
-  0x03      AUX read
-  0x10      use AUX
-  0x20      use CS
+| Command | Function        |
+|:------- | --------------- |
+| 0x00    |  AUX/CS low     |
+| 0x01    |  AUX/CS high    |
+| 0x02    |  AUX/CS HiZ     |
+| 0x03    |  AUX read       |
+| 0x10    |  use AUX        |
+| 0x20    |  use CS         |
 
 <Category:Projects> [Category:Bus
 Pirate](Category:Bus_Pirate "wikilink")
