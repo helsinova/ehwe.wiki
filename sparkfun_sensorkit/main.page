@@ -12,16 +12,21 @@ Part number: ``DEV-12797``
 
 Schematic:
 
-![](pinout_sch.png)
+<a href="../bp_schematics_pcb/Cct-BusPirate-v3.5.png">
+  <img src="../bp_schematics_pcb/pinout_sch.png" alt="Scematics Pinout gif">
+</a></br>
+*Click for full schematics (Dangerous prototypes v3.5)*
 
 Board (SparkFun):
 
 <a href="Bp-cable-color-hk.png">
   <img src="Bp-cable-color-hk.png" alt="Sparkfun Pinout gif" style="width:600px;height:300px;border:0">
 </a></br>
-*Note: Mirrored compared compared to above schematic. Also note that the
-key-notch **points inwards** on ``Dangerous Prototype's Buspirate``, i.e.
-the whole connector is rotated 180 compared to ``SparFun's``.
+*Note: Mirrored compared to above schematic. Also note that the key-notch
+**points inwards** on ``Dangerous Prototype's Buspirate``, i.e.  the whole
+connector is rotated 180 compared to ``SparFun's``. See the [Dangerous
+prototype v3.5](../bp_schematics_pcb/Brd-BusPirate-v3.5.png) board for
+comparison.*
 
 
 Table of pins we'll use:
