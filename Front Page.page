@@ -30,7 +30,10 @@ DEVID:0x0447 REVID:0x3046 (24FJ64GA002 B8)
 ```
 
 ## Important sub-pages
-*Note: Some of the sub-pages are links outside of the wiki-git. If links
+
+Internal:
+
+*Note: Some of the sub-pages are links to the workbench. If links
 don't work you may need to upgrade/tweak your installation of ``gitit``*
 
 * View/edit [man-page](interactive-help) **(LINK)**
@@ -38,6 +41,18 @@ don't work you may need to upgrade/tweak your installation of ``gitit``*
 * Project [README](README_project) **(LINK)**
 * ``BusPirate`` [RAW SPI](external/bp_raw_spi.pdf) (or [original](http://dangerousprototypes.com/docs/SPI_\(binary\)))
 * [workbench](workbench/workbench)
+* Dangerous prototype's bus-pirate schematics & boards:
+    * [Cct-BusPirate-v3.5](bp_schematics_pcb/Cct-BusPirate-v3.5.png)
+    * [Cct-BusPirate-v3.5b](bp_schematics_pcb/Cct-BusPirate-v3.5b.png)
+    * [Brd-BusPirate-v3.5](bp_schematics_pcb/Brd-BusPirate-v3.5.png)
+    * [Brd-BusPirate-v3.5-SOIC](bp_schematics_pcb/Brd-BusPirate-v3.5-SOIC.png)
+    * [Brd-BusPirate-v3.5b](bp_schematics_pcb/Brd-BusPirate-v3.5b.png)
+
+External:
+
+* Good read about [embedded buses](https://learn.sparkfun.com/tutorials/i2c)
+  courtesy Sparkfun.
+* BusPirate [schematics](http://dangerousprototypes.com/docs/Bus_Pirate_schematic_and_partlist)
 
 ## Build
 
