@@ -1,3 +1,11 @@
+  ---
+  format: mediawiki
+  categories: locallystored
+  toc: no
+  title: BusPirate I2C binary
+    mode
+  ...
+
 [[Image:binic2.png|450px|binic2]]
 
 The Bus Pirate's new binary modes provide a consistent, logical way to script actions from Python, Perl, etc. We already introduced the new binary [[Bitbang|bitbang]] and [[SPI_(binary)|SPI]] modes, today we'll document the binary I2C mode. Binary I2C is in firmware v2.6+.
