@@ -75,6 +75,14 @@ Workbench location:
 Included in the public domain project ``ehwe_SPIRAM.git`` under the
 branch-name ``i2c_magnetometer``.
 
+Connect BustPirate and the [breakout board](SparkFun_HMC5883L_Breakout_v12a.pdf)
+as follows:
+
+<a href="magnetometer_and_bp.jpg">
+  <img src="magnetometer_and_bp.jpg" alt="magnetometer_and_bp.jpg" style="width:350px;border:0">
+</a></br>
+*Click for larger picture*
+
 #### Session example
 
 Using BusPirate console
