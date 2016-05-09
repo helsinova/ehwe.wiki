@@ -20,10 +20,28 @@ format: Markdown
   ``ehwe`` or target.
 
 ## Currently supported *HAL APIs*
-* STM32F10x_StdPeriph_Lib_V3.5.0
+### STM32F10x_StdPeriph_Lib (V3.5.0)
+After
+[downloading](http://www2.st.com/content/st_com/en/products/embedded-software/mcus-embedded-software/stm32-embedded-software/stm32-standard-peripheral-libraries/stsw-stm32054.html)
+and unpacking, ``StdPerf`` examples can be found in the following directory:
+
+```
+STM32F10x_StdPeriph_Lib_V3.5.0/Project/STM32F10x_StdPeriph_Examples/
+```
+They are however not very well written to serve as examples of how to use
+the API. Better reference examples are listed below:
+
+**SPI:**
+
+* [Read/write](http://www.mikrocontroller.net/attachment/106297/spi.c)
+
+**I2C:**
+
+* [EEPROM](http://www.mikrocontroller.net/attachment/131956/stm32_ST3210C_Eval_eeproM.c)
+* [Corvius](http://corvusm3.googlecode.com/svn-history/r323/CorvusM3_FC/CorvusM3_Firmware/trunk/i2c.c)
 
 ## Currently supported *HW-interfaces*
-* Bus Pirate v3a / v5.10
+### Bus Pirate v3a / v5.10
 ```
 Firmware v5.10 (r559)  Bootloader v4.4
 DEVID:0x0447 REVID:0x3046 (24FJ64GA002 B8)
