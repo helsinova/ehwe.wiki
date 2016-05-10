@@ -1,4 +1,11 @@
-# SparkFun Sensor Kit
+---
+format: Markdown
+categories: sensors sensor devkit
+toc: yes
+title: SparkFun Sensor Kit
+...
+
+# Indroduction
 
 This document describes the sensors from Sensor Kit from Sparkfun.
 
@@ -40,7 +47,7 @@ Table of pins we'll use:
 | 5    | AUX    | →   | AUX1 - Alternative Power (switch able)|
 | 6    | VPU    | ←   | VEXTERN - Voltage to pull-up grid|
 
-## I2C sensors
+# I2C sensors
 
 Prerequisites:
 
@@ -54,7 +61,7 @@ I.e. for BP with HW version < 4, ``AUX`` pin can be connected to ``VPU`` and
 pull-up enabled/disabled using the ``A``/``a`` command. Pins are located
 conveniently opposite of each other which fits perfectly for a jumper.
 
-### Triple Axis Magnetometer Breakout - HMC5883L
+## Triple Axis Magnetometer Breakout - HMC5883L
 
 Part number: ``SEN-10530``
 
@@ -83,7 +90,7 @@ as follows:
 </a></br>
 *Click for larger picture*
 
-#### Session example
+### Session example
 
 Using BusPirate console
 auxiliary
