@@ -1,0 +1,1 @@
+../../../src/embedded/i2c_magnetometer_native.c

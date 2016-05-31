@@ -90,7 +90,7 @@ as follows:
 </a></br>
 *Click for larger picture*
 
-### Session example
+## Console session example
 
 Using BusPirate console
 auxiliary
@@ -137,3 +137,57 @@ I2C STOP BIT
 
 *Note: **optional** above applies for if you use external pull-up resistors.
 I.e. if you don't have a jumper between ``AUX``-pin (#5) and ``VPU``-pin (#6).*
+
+## ehwe
+
+### Code
+
+Use the following [HMC5883L workbench-code](i2c_magnetometer_native.c) that
+uses native API.
+
+### Configure & build
+
+Configure build as follows:
+
+```
+ BUSPIRATE_ENABLE_I2C             ON
+ BUSPIRATE_I2C_DFLT_AUTOACK       ON
+ BUSPIRATE_I2C_DFLT_AUX_ON        ON
+ BUSPIRATE_I2C_DFLT_CS_START_LE   ON
+ BUSPIRATE_I2C_DFLT_ENABLE_PULL   ON
+ BUSPIRATE_I2C_DFLT_PON           ON
+ BUSPIRATE_I2C_DFLT_SPEED         I2CSPEED_100kHz
+```
+
+Build:
+```bash
+make
+```
+
+### Run
+
+```bash
+./ehwe -d i2c:1:bp:master:/dev/ttyUSB1 -v warning  -- -x10000
+```
+*``-x`` option denotes numer of times to read a XYZ sample*
+
+Output is on console and should look something like this:
+
+```
+$ ./ehwe -d i2c:1:bp:master:/dev/ttyUSB1 -v warning  -- -x10
+94     77     225   
+107    75     221   
+110    76     228   
+98     71     225   
+96     74     227   
+96     72     226   
+113    73     219   
+107    73     223   
+110    73     219   
+103    72     228   
+```
+*Use a large value for ``-x`` and try rotate the sensor or use a magnet to
+change the fields*
+
+
+
