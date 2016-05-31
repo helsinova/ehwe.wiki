@@ -174,20 +174,73 @@ make
 Output is on console and should look something like this:
 
 ```
-$ ./ehwe -d i2c:1:bp:master:/dev/ttyUSB1 -v warning  -- -x10
-94     77     225   
-107    75     221   
-110    76     228   
-98     71     225   
-96     74     227   
-96     72     226   
-113    73     219   
-107    73     223   
-110    73     219   
-103    72     228   
+$ ./ehwe -d i2c:1:bp:master:/dev/ttyUSB0 -v warning  -- -x10
+134    -67    323    356.053
+139    -66    336    369.558
+134    -66    334    365.880
+134    -69    334    366.433
+134    -69    342    373.739
+129    -67    334    364.261
+128    -66    328    358.223
+146    -68    336    372.607
+133    -66    333    364.601
+127    -65    333    362.275
 ```
 *Use a large value for ``-x`` and try rotate the sensor or use a magnet to
 change the fields*
 
+To examine the sensor more closely we can plot the data in real-time like this:
 
+```bash
+./ehwe -d i2c:1:bp:master:/dev/ttyUSB0 -v warning  -- -x1000 | \
+	tee /tmp/sensordata.txt | \
+	feedgnuplot  \
+		--stream 0.5 \
+		--xlen=20
+		--line
+		--y2 3
+		--y2label="3Dlen"
+		--ylabel="field strengt"
+		--legend 0 "X"
+		--legend 1 "Y"
+		--legend 2 "Z"
+		--legend 3 "3D length"
+		--ymax=350
+		--ymin=-350
+		--y2max=400
+		--y2min=190
+```
+
+Play around with the sensor and the ``gnuplot`` arguments and whence done just
+replace ``./ehwe ... |`` with ``cat`` and remove ``--stream`` & ``--xlen`` and
+you can blose around in the recording. Seachrch for a interesting section and
+make a note of it's ``--xmin`` & ``--max`` and make a hard-copy similar to this example:
+
+```bash
+cat /tmp/sensordata.txt | feedgnuplot
+	--line
+	--y2 3
+	--y2label="3Dlen"
+	--ylabel="field strength"
+	--legend 0 "X"
+	--legend 1 "Y"
+	--legend 2 "Z"
+	--legend 3 "3D length"
+	--ymax=350
+	--ymin=-350
+	--y2max=400
+	--y2min=190
+	--xmin=60
+	--xmax=220
+	--hardcopy=/tmp/3Dmagsens_plot.png
+```
+The result could look something like this:
+
+<a href="3Dmagsens_plot.pdf">
+  <img src="3Dmagsens_plot.png" alt="gnuplot of 3D values" width=800>
+</a></br>
+*(Click for full resolution plot)*
+
+Notice how the *3D vector-size* is **not** constant when moving/rotating the
+sensor, this is an indication of an uncalibrated sensor (gain).
 
