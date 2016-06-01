@@ -196,18 +196,18 @@ To examine the sensor more closely we can plot the data in real-time like this:
 	tee /tmp/sensordata.txt | \
 	feedgnuplot  \
 		--stream 0.5 \
-		--xlen=20
-		--line
-		--y2 3
-		--y2label="3Dlen"
-		--ylabel="field strengt"
-		--legend 0 "X"
-		--legend 1 "Y"
-		--legend 2 "Z"
-		--legend 3 "3D length"
-		--ymax=350
-		--ymin=-350
-		--y2max=400
+		--xlen=20 \
+		--line \
+		--y2 3 \
+		--y2label="3Dlen" \
+		--ylabel="field strengt" \
+		--legend 0 "X" \
+		--legend 1 "Y" \
+		--legend 2 "Z" \
+		--legend 3 "3D length" \
+		--ymax=350 \
+		--ymin=-350 \
+		--y2max=400 \
 		--y2min=190
 ```
 
@@ -217,21 +217,21 @@ you can blose around in the recording. Seachrch for a interesting section and
 make a note of it's ``--xmin`` & ``--max`` and make a hard-copy similar to this example:
 
 ```bash
-cat /tmp/sensordata.txt | feedgnuplot
-	--line
-	--y2 3
-	--y2label="3Dlen"
-	--ylabel="field strength"
-	--legend 0 "X"
-	--legend 1 "Y"
-	--legend 2 "Z"
-	--legend 3 "3D length"
-	--ymax=350
-	--ymin=-350
-	--y2max=400
-	--y2min=190
-	--xmin=60
-	--xmax=220
+cat /tmp/sensordata.txt | feedgnuplot \
+	--line \
+	--y2 3 \
+	--y2label="3Dlen" \
+	--ylabel="field strength" \
+	--legend 0 "X" \
+	--legend 1 "Y" \
+	--legend 2 "Z" \
+	--legend 3 "3D length" \
+	--ymax=350 \
+	--ymin=-350 \
+	--y2max=400 \
+	--y2min=190 \
+	--xmin=60 \
+	--xmax=220 \
 	--hardcopy=/tmp/3Dmagsens_plot.png
 ```
 The result could look something like this:
