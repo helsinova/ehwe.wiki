@@ -56,52 +56,57 @@ workbench. This will happen if the workbench has some other content
 #BusPirate console
 ## Console session example
 
-Using BusPirate console
-auxiliary
+Using BusPirate console auxiliary
+
+### Setup
 
 ```
 m <-- for menu
 4 <-- for I2C
 3 <-- for 100KHz
+```
+*Note: No pull-ups are needed (nor should be added) as the EVAL-kit already has pull-ups*
 
-I2C>W <-- Switch-on 3v3 power
-I2C>A <-- Switch-on 3v3 auxiliary pin to supply pull-up grid (optional)
-I2C>P <-- Enable pull-ups (optional)
+### Probe device
+
+* Probing with response for FW=bootloader only
+```
 I2C>(1) <-- I2C Address Search
 Searching I2C address space. Found devices at:
-0x3C(0x1E W) 0x3D(0x1E R)
+0x11(0x08 R) 0xA0(0x50 W) 0xA1(0x50 R)
+```
+* Probing with response for FW=bootable (bootloader+application)
+```
+I2C>(1)
+Searching I2C address space. Found devices at:
+0x10(0x08 W) 0x11(0x08 R) 0xA0(0x50 W) 0xA1(0x50 R) 
+```
 
-I2C>[0x3c 0x00 0x70] <--Set measurement mode to 8-average, 15Hz
+* Entering boot (cmd 0x38)
+```
+I2C>[0x10 0x01 0x38 0x00 0x00 0xc7 0xff 0x17 [0x10 r:11]
 I2C START BIT
-WRITE: 0x3C ACK
-WRITE: 0x00 ACK
-WRITE: 0x70 ACK
-I2C STOP BIT
-
-I2C>[0x3c 0x01 0xa0] <-- Set gain to 5
+WRITE: 0x10 NACK 
+WRITE: 0x01 NACK 
+WRITE: 0x38 NACK 
+WRITE: 0x00 NACK 
+WRITE: 0x00 NACK 
+WRITE: 0xC7 NACK 
+WRITE: 0xFF NACK 
+WRITE: 0x17 NACK 
+Warning: *Short or no pull-up 
 I2C START BIT
-WRITE: 0x3C ACK
-WRITE: 0x01 ACK
-WRITE: 0xA0 ACK
-I2C STOP BIT
-
-I2C>[0x3c 0x02 0x01] <-- Set to single-measurement mode
-I2C START BIT
-WRITE: 0x3C ACK
-WRITE: 0x02 ACK
-WRITE: 0x01 ACK
-I2C STOP BIT
-I2C>[0x3d r:6] <-- Read 6 bytes
-I2C START BIT
-WRITE: 0x3D ACK
-READ: 0xFF ACK 0xFD ACK 0xFF ACK 0x98 ACK 0x00 ACK 0x5F
+WRITE: 0x10 ACK 
+READ: 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF  ACK 0xFF 
 NACK
 I2C STOP BIT
 ```
 
-##Setup
+This proves unsuccessful. We have something to compare with however: **Protocol analysis** made when the *PSoC4 host-tool* does the download: 
 
-```
+* [PSoc4_fw_upgrade_via_host_tool.csv](PSoc4_fw_upgrade_via_host_tool.csv ) **(FS LINK)**
+
+##Setup
 
 # Build and run using ``ehwe``
 This is the real ehwe workbench makes use of the ``ehwe`` option cascading. 
@@ -112,9 +117,9 @@ Configure ``cmake`` with the following options:
 ```
  BUSPIRATE_ENABLE_I2C             ON
  BUSPIRATE_I2C_DFLT_AUTOACK       ON
- BUSPIRATE_I2C_DFLT_AUX_ON        ON
+ BUSPIRATE_I2C_DFLT_AUX_ON        OFF
  BUSPIRATE_I2C_DFLT_CS_START_LE   ON
- BUSPIRATE_I2C_DFLT_ENABLE_PULL   ON
+ BUSPIRATE_I2C_DFLT_ENABLE_PULL   OFF
  BUSPIRATE_I2C_DFLT_PON           ON
  BUSPIRATE_I2C_DFLT_SPEED         I2CSPEED_100kHz
 ```
