@@ -9,6 +9,7 @@ workbenches are meant to be very simple they don't have a wiki of their own.
 Therefore they are documented here:
 
 * [SPI-RAM]()
+* [PSoC_4_I2C_Bootloader]()
 
 ## Future workbenches
 Workbenches could be made of/inspired by the following examples:
