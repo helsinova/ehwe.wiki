@@ -10,6 +10,7 @@ Therefore they are documented here:
 
 * [SPI-RAM]()
 * [PSoC_4_I2C_Bootloader]()
+* All [Workbenches](../_category/Workbenches) by category
 
 ## Future workbenches
 Workbenches could be made of/inspired by the following examples:
