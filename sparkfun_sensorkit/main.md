@@ -18,15 +18,15 @@ Part number: ``DEV-12797``
 
 Schematic:
 
-<a href="/bp_schematics_pcb/Cct-BusPirate-v3.5.png">
-  <img src="/bp_schematics_pcb/pinout_sch.png" alt="Scematics Pinout gif">
+<a href="bp_schematics_pcb/Cct-BusPirate-v3.5.png">
+  <img src="bp_schematics_pcb/pinout_sch.png" alt="Scematics Pinout gif">
 </a></br>
 *Click for full schematics (Dangerous prototypes v3.5)*
 
 Board (SparkFun):
 
-<a href="Bp-cable-color-hk.png">
-  <img src="Bp-cable-color-hk.png" alt="Sparkfun Pinout gif" style="width:600px;height:300px;border:0">
+<a href="sparkfun_sensorkit/Bp-cable-color-hk.png">
+  <img src="sparkfun_sensorkit/Bp-cable-color-hk.png" alt="Sparkfun Pinout gif" style="width:600px;height:300px;border:0">
 </a></br>
 *Note: Mirrored compared to above schematic. Also note that the key-notch
 **points inwards** on ``Dangerous Prototype's Buspirate``, i.e.  the whole
@@ -84,8 +84,8 @@ branch-name ``i2c_magnetometer``.
 Connect BustPirate and the [breakout board](SparkFun_HMC5883L_Breakout_v12a.pdf)
 as follows:
 
-<a href="magnetometer_and_bp.jpg">
-  <img src="magnetometer_and_bp.jpg" alt="magnetometer_and_bp.jpg" style="width:350px;border:0">
+<a href="sparkfun_sensorkit/magnetometer_and_bp.jpg">
+  <img src="sparkfun_sensorkit/magnetometer_and_bp.jpg" alt="magnetometer_and_bp.jpg" style="width:350px;border:0">
 </a></br>
 *Click for larger picture*
 
