@@ -18,8 +18,8 @@ Part number: ``DEV-12797``
 
 Schematic:
 
-<a href="../bp_schematics_pcb/Cct-BusPirate-v3.5.png">
-  <img src="../bp_schematics_pcb/pinout_sch.png" alt="Scematics Pinout gif">
+<a href="/bp_schematics_pcb/Cct-BusPirate-v3.5.png">
+  <img src="/bp_schematics_pcb/pinout_sch.png" alt="Scematics Pinout gif">
 </a></br>
 *Click for full schematics (Dangerous prototypes v3.5)*
 
