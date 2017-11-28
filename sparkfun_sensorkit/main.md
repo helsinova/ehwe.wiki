@@ -235,8 +235,8 @@ cat /tmp/sensordata.txt | feedgnuplot \
 ```
 The result could look something like this:
 
-<a href="3Dmagsens_plot.pdf">
-  <img src="3Dmagsens_plot.png" alt="gnuplot of 3D values" width=800>
+<a href="sparkfun_sensorkit/3Dmagsens_plot.pdf">
+  <img src="sparkfun_sensorkit/3Dmagsens_plot.png" alt="gnuplot of 3D values" width=800>
 </a></br>
 *(Click for full resolution plot)*
 
