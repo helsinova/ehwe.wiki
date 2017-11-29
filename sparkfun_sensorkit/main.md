@@ -241,5 +241,10 @@ The result could look something like this:
 *(Click for full resolution plot)*
 
 Notice how the *3D vector-size* is **not** constant when moving/rotating the
-sensor, this is an indication of an uncalibrated sensor (gain).
+sensor. Unless a close-by magnet is interfering, this is an indication of an uncalibrated sensor (per axis gain not normalised).
+
+YouTube: Click to play...
+
+[![YouTube video](https://img.youtube.com/vi/GFeMso9-Sxc/0.jpg)](https://www.youtube.com/watch?v=GFeMso9-Sxc)
+
 
