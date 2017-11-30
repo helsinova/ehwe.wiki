@@ -4,63 +4,11 @@ categories: sensors sensor devkit Workbenches
 toc: yes
 title: SparkFun Sensor Kit
 ...
-# Indroduction
-
-This document describes the sensors from Sensor Kit from Sparkfun.
-
-Part number: ``DEV-12797``
-
-* [product page](https://www.sparkfun.com/products/12797)
-* [Bus Pirate I2C](http://dangerousprototypes.com/docs/I2C)
-* [Bus Pirate I2C guide (old)](http://dangerousprototypes.com/bus-pirate-manual/i2c-guide/)
-
-## I2C pinout for the Bus Pirate socket:
-
-Schematic:
-
-<a href="bp_schematics_pcb/Cct-BusPirate-v3.5.png">
-  <img src="bp_schematics_pcb/pinout_sch.png" alt="Scematics Pinout gif">
-</a></br>
-*Click for full schematics (Dangerous prototypes v3.5)*
-
-Board (SparkFun):
-
-<a href="sparkfun_sensorkit/Bp-cable-color-hk.png">
-  <img src="sparkfun_sensorkit/Bp-cable-color-hk.png" alt="Sparkfun Pinout gif" style="width:600px;height:300px;border:0">
-</a></br>
-*Note: Mirrored compared to above schematic. Also note that the key-notch
-**points inwards** on ``Dangerous Prototype's Buspirate``, i.e.  the whole
-connector is rotated 180 compared to ``SparFun's``. See the [Dangerous
-prototype v3.5](../bp_schematics_pcb/Brd-BusPirate-v3.5.png) board for
-comparison.*
 
 
-Table of pins we'll use:
+#  HMC5883L -Triple Axis Magnetometer
 
-| Pin# | Name   | Dir | Circuit Description  |
-|:---- | ------ |:---:|:-------------------- |
-| 3    | MOSI   | ↔   | SDA - Serial Data    |
-| 4    | CLK    | →   | SCL - Serial Clock   |
-| 10   | GND    | ⏚   | GND - Signal Ground  |
-| 9    | 3v3    | P   | SWV33 - Power (switch able)|
-| 5    | AUX    | →   | AUX1 - Alternative Power (switch able)|
-| 6    | VPU    | ←   | VEXTERN - Voltage to pull-up grid|
-
-# I2C sensors
-
-Prerequisites:
-
-``SDA`` and ``SCL`` **need pull-up resistors** to operate directly with the
-``BusPirate``. This can be acieved either by connecting external pull-up
-resistors of 10K to each pin or by following this guide:
-
-* [BP built-in pull-up's](http://dangerousprototypes.com/docs/Practical_guide_to_Bus_Pirate_pull-up_resistors)
-
-I.e. for BP with HW version < 4, ``AUX`` pin can be connected to ``VPU`` and
-pull-up enabled/disabled using the ``A``/``a`` command. Pins are located
-conveniently opposite of each other which fits perfectly for a jumper.
-
-## Triple Axis Magnetometer Breakout - HMC5883L
+A `BusPirate` based `ehwe` lab over `I2C`
 
 Part number: ``SEN-10530``
 
@@ -78,18 +26,20 @@ Local resources:
 
 Workbench location:
 
-Included in the public domain project ``ehwe_SPIRAM.git`` under the
-branch-name ``i2c_magnetometer``.
+Included in the public domain embedded project (see `src/embedded`) bundled
+with `ehwe` under the branch-name `BP_i2c_hmc5883l`.
 
 Connect BustPirate and the [breakout board](SparkFun_HMC5883L_Breakout_v12a.pdf)
 as follows:
 
-<a href="sparkfun_sensorkit/magnetometer_and_bp.jpg">
-  <img src="sparkfun_sensorkit/magnetometer_and_bp.jpg" alt="magnetometer_and_bp.jpg" style="width:350px;border:0">
+<a href="HMC5883L_magnetometer_and_bp.jpg">
+  <img src="HMC5883L_magnetometer_and_bp.jpg" alt="HMC5883L_magnetometer_and_bp.jpg" style="width:350px;border:0">
 </a></br>
 *Click for larger picture*
 
 ## Console session example
+
+Start your lab by making this console session exercise. This will make sure 
 
 Using BusPirate console
 auxiliary
@@ -139,14 +89,18 @@ I.e. if you don't have a jumper between ``AUX``-pin (#5) and ``VPU``-pin (#6).*
 
 ## ehwe
 
+Now your ready to run the `embedded` code inder `ehwe`. 
+
 ### Code
 
-Use the following [HMC5883L workbench-code](i2c_magnetometer_native.c) that
-uses native API.
+Use the following
+[HMC5883L workbench-code](HMC5883L_i2c_magnetometer_native.c) that
+uses native API. Note: Source-code provided in the Wiki is just a
+reference-copy and may be out-dated. _(Look in the source Luke...)_
 
 ### Configure & build
 
-Configure build as follows:
+Configure the `CMake` build as follows:
 
 ```
  BUSPIRATE_ENABLE_I2C             ON
@@ -212,7 +166,7 @@ To examine the sensor more closely we can plot the data in real-time like this:
 
 Play around with the sensor and the ``gnuplot`` arguments and whence done just
 replace ``./ehwe ... |`` with ``cat`` and remove ``--stream`` & ``--xlen`` and
-you can blose around in the recording. Seachrch for a interesting section and
+you can browse around in the recording. Search for a interesting section and
 make a note of it's ``--xmin`` & ``--max`` and make a hard-copy similar to this example:
 
 ```bash
@@ -235,15 +189,16 @@ cat /tmp/sensordata.txt | feedgnuplot \
 ```
 The result could look something like this:
 
-<a href="sparkfun_sensorkit/3Dmagsens_plot.pdf">
-  <img src="sparkfun_sensorkit/3Dmagsens_plot.png" alt="gnuplot of 3D values" width=800>
+<a href="HMC5883L_3Dmagsens_plot.pdf">
+  <img src="HMC5883L_3Dmagsens_plot.png" alt="gnuplot of 3D values" width=800>
 </a></br>
 *(Click for full resolution plot)*
 
 Notice how the *3D vector-size* is **not** constant when moving/rotating the
-sensor. Unless a close-by magnet is interfering, this is an indication of an uncalibrated sensor (per axis gain not normalised).
+sensor. Unless a close-by magnet is interfering, this is an indication of an
+uncalibrated sensor (per axis gain not normalised).
 
-YouTube: Click to play...
+YouTube video of this lab: Click to play...
 
 [![YouTube video](https://img.youtube.com/vi/GFeMso9-Sxc/0.jpg)](https://www.youtube.com/watch?v=GFeMso9-Sxc)
 
