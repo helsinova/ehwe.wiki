@@ -12,7 +12,7 @@ A `BusPirate` based `ehwe` lab over `I2C`.
 
 *This lab is part of a group of similar labs. Look at the root-page for
 similar labs and for common information like BusPirate pin-out:s:
-[SparkFun sensor kit](SparkFun-sensor-kit.md)*
+[SparkFun sensor kit](SparkFun-sensor-kit).*
 
 Part number: ``SEN-10530``
 

@@ -7,8 +7,8 @@ title: SparkFun Sensor Kit
 
 # Introduction
 
-[`ehwe`](Home.md)-labs using sensors from SparkFun's `Sensor Kit` with `BusPirate` as
-HW-interface for [`ehwe`](Home.md).
+[`ehwe`](Home)-labs using sensors from SparkFun's `Sensor Kit` with `BusPirate` as
+HW-interface for [`ehwe`](Home).
 
 Part number: ``DEV-12797``
 
@@ -70,7 +70,7 @@ conveniently opposite of each other which fits perfectly for a jumper.
 
 ### Labs
 
-* [Triple Axis Magnetometer Breakout - HMC5883L](HMC5883L-EHWE-BusPirate-lab.md)
+* [Triple Axis Magnetometer Breakout - HMC5883L](HMC5883L-EHWE-BusPirate-lab)
 
 
 ## SPI chips
