@@ -19,7 +19,7 @@ Part number: ``SEN-10530``
 External resources:
 
 * [product page](https://www.sparkfun.com/products/10530)
-* [Youtube video](https://www.youtube.com/watch?v=sBKHdt0OdPg)
+* [SparkFun's Youtube video](https://www.youtube.com/watch?v=sBKHdt0OdPg)
 * [Github Audrino](https://github.com/sparkfun/Triple_Axis_Magnetometer-HMC5883L/tree/V_1.2)
 * [Reading an HMC5883](http://www.ke8p.us/equipment/reading-an-hmc5883)
 

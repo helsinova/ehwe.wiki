@@ -10,7 +10,7 @@ title: SparkFun Sensor Kit
 [`ehwe`](Home)-labs using sensors from SparkFun's `Sensor Kit` with `BusPirate` as
 HW-interface for [`ehwe`](Home).
 
-Part number: ``DEV-12797``
+Part number: [`DEV-13754`](https://www.sparkfun.com/products/13754)
 
 * [Product page](https://www.sparkfun.com/products/12797)
 * [Bus Pirate I2C](http://dangerousprototypes.com/docs/I2C)
