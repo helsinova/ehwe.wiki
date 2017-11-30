@@ -8,7 +8,11 @@ title: SparkFun Sensor Kit
 
 #  HMC5883L -Triple Axis Magnetometer
 
-A `BusPirate` based `ehwe` lab over `I2C`
+A `BusPirate` based `ehwe` lab over `I2C`. 
+
+*This lab is part of a group of similar labs. Look at the root-page for
+similar labs and for common information like BusPirate pin-out:s:
+[SparkFun sensor kit](SparkFun-sensor-kit.md)*
 
 Part number: ``SEN-10530``
 
