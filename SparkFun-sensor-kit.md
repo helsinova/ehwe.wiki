@@ -54,7 +54,7 @@ _**Under contruction**_
 
 # Labs
 
-# I2C chips
+## I2C chips
 
 Prerequisites:
 
@@ -68,12 +68,15 @@ I.e. for BP with HW version < 4, ``AUX`` pin can be connected to ``VPU`` and
 pull-up enabled/disabled using the ``A``/``a`` command. Pins are located
 conveniently opposite of each other which fits perfectly for a jumper.
 
-## Labs
+### Labs
 
-* [Triple Axis Magnetometer Breakout - HMC5883L](HMC5883L-BusPirate-lab.md)
+* [Triple Axis Magnetometer Breakout - HMC5883L](HMC5883L-EHWE-BusPirate-lab.md)
 
 
-# SPI chips
+## SPI chips
 
 _**Under contruction**_
 
+### Labs
+
+_**None yet**_
