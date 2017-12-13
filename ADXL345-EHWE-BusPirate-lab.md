@@ -4,7 +4,8 @@
 
 * [BusPirate und ADXL345](http://0x0001.de/tech/buspirate-und-adxl345/)
   (German)
-* code-ref here
+* [ADXL345.pdf](https://goo.gl/1Syu2k)
+
 
 ## HW connection
 
@@ -144,3 +145,68 @@ SPI-ADXL345: Config register (0x80) is: 0xE5
 
 If you see `0xE5` - CONGRATZ! All is working. The rest is up to you, but
 next section will demonstrate a cool run with live data.
+
+
+### Continuously read live data
+
+
+Configure:
+
+```bash
+cmake $(cat embedded/config.txt) \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DWORKBENCH_LOOP_MEASURE=YES \
+    .
+```
+
+Run like:
+
+```bash
+./ehwe -d spi:1:bp:master:/dev/ttyUSB0  -- -x10
+```
+
+This will run the loop 10 times, or whatever value you enter for the
+`-x`-option.
+
+
+To plot the data in "real-time" and record it simultaneously:
+
+
+```bash
+./ehwe -d spi:1:bp:master:/dev/ttyUSB0  -- -x1000 | \
+	tee /tmp/sensordata.txt | \
+	feedgnuplot  \
+		--stream 0.1 \
+		--xlen=100 \
+		--line \
+		--ylabel="Acceleration (g)" \
+		--legend 0 "X" \
+		--legend 1 "Y" \
+		--legend 2 "Z" \
+		--ymax=350 \
+		--ymin=-350
+```
+
+Browse the data in the recording or make a hard-copy like this:
+
+```bash
+cat /tmp/sensordata.txt | \
+	feedgnuplot  \
+		--line \
+		--ylabel="Acceleration (g)" \
+		--legend 0 "X" \
+		--legend 1 "Y" \
+		--legend 2 "Z" \
+		--ymax=350 \
+		--ymin=-350 \
+		--hardcopy=/tmp/ADXL345_plot.png
+```
+
+The result could look something like this:
+
+<a href="ADXL345_plot.pdf">
+  <img src="ADXL345_plot.png" alt="gnuplot of accelerometer" width=800>
+</a></br>
+
+
+*(Click for full resolution plot)*
