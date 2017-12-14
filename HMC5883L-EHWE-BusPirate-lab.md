@@ -196,11 +196,12 @@ The result could look something like this:
 <a href="HMC5883L_3Dmagsens_plot.pdf">
   <img src="HMC5883L_3Dmagsens_plot.png" alt="gnuplot of 3D values" width=800>
 </a></br>
+
 *(Click for full resolution plot)*
 
 Notice how the *3D vector-size* is **not** constant when moving/rotating the
 sensor. Unless a close-by magnet is interfering, this is an indication of an
-uncalibrated sensor (per axis gain not normalised).
+un-calibrated sensor (per-axis-gains not normalised).
 
 YouTube video of this lab: Click to play...
 
