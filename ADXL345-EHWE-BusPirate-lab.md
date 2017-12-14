@@ -21,7 +21,7 @@
 
 ## Console session test
 
-From Florian's reference, we'll just change the clock-speed to 5MHz. I.e.
+From Florian's reference, we'll just change the clock-speed to 1MHz. I.e.
 
 ```
 HiZ>m
@@ -70,7 +70,7 @@ Select output type:
 (1)>2
 ```
 
-For checking the HW, a simple check of a status register enough:
+For checking the HW, a simple check of a status register is enough:
 
 ```
 Ready
@@ -84,17 +84,21 @@ SPI>
 
 # The real deal with `ehwe`
 
-Now to our `work-bench` :-)
+Now to our `work-bench`...
 
 ## Check-out the embedded `C`-code
 
 The `work-bench` code resides as usual under `src/embedded` but under the branch
 _**BP_SPI_ADXL345_accelerometer**_
 
+You can browse the code 
+[here](https://github.com/helsinova/ehwe_workbench/tree/BP_SPI_ADXL345_accelerometer)
 
 ## Configure build and run for test-cases
 
 ### Chip-select toggle test
+
+([Code](https://github.com/helsinova/ehwe_workbench/blob/BP_SPI_ADXL345_accelerometer/adxl345_spi.c#L107))
 
 Configure:
 
@@ -120,6 +124,7 @@ You'll need a logic analyzer to see the result of this run.
 This is a simple sanity test to check if we're in contact with ADXL345. It's
 the same test as in the console session above.
 
+([Code](https://github.com/helsinova/ehwe_workbench/blob/BP_SPI_ADXL345_accelerometer/adxl345_spi.c#L122))
 
 Configure:
 
@@ -149,6 +154,7 @@ next section will demonstrate a cool run with live data.
 
 ### Continuously read live data
 
+([Code](https://github.com/helsinova/ehwe_workbench/blob/BP_SPI_ADXL345_accelerometer/adxl345_spi.c#L134))
 
 Configure:
 
