@@ -208,5 +208,9 @@ The result could look something like this:
   <img src="ADXL345_plot.png" alt="gnuplot of accelerometer" width=800>
 </a></br>
 
-
 *(Click for full resolution plot)*
+
+YouTube video of this lab: Click to play...
+
+[![YouTube video](https://img.youtube.com/vi/s3GQJxvdMVU/0.jpg)](https://www.youtube.com/watch?v=s3GQJxvdMVU)
+
