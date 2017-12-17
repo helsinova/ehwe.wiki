@@ -70,7 +70,7 @@ conveniently opposite of each other which fits perfectly for a jumper.
 
 ### Labs
 
-* [Triple Axis Magnetometer Breakout - HMC5883L](HMC5883L-EHWE-BusPirate-lab)
+* [Triple Axis Magnetometer Breakout - HMC5883L](EHWE-BusPirate-lab--HMC5883L-magnetometer)
 
 
 ## SPI chips
@@ -79,4 +79,4 @@ _**Under contruction**_
 
 ### Labs
 
-_**None yet**_
+* [Triple Axis Accelerometer Breakout - ADXL345](EHWE-BusPirate-lab--ADXL345-accelerometer)
