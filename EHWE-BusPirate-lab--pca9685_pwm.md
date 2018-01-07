@@ -55,10 +55,10 @@ Registers we'll use for this simple validation:
 * Software reset (7.6)
 
 ```
-I2C>[0x80 0x06]  
+I2C>[0x80 0x06]
 I2C START BIT
-WRITE: 0x80 ACK 
-WRITE: 0x06 ACK 
+WRITE: 0x80 ACK
+WRITE: 0x06 ACK
 I2C STOP BIT
 I2C>
 ```
@@ -66,13 +66,13 @@ I2C>
 * Read `MODE1` register
 
 ```
-I2C>[0x80 0x00 [0x81 r] 
+I2C>[0x80 0x00 [0x81 r]
 I2C START BIT
-WRITE: 0x80 ACK 
-WRITE: 0x00 ACK 
+WRITE: 0x80 ACK
+WRITE: 0x00 ACK
 I2C START BIT
-WRITE: 0x81 ACK 
-READ: 0x11 
+WRITE: 0x81 ACK
+READ: 0x11
 NACK
 I2C STOP BIT
 I2C>
@@ -85,18 +85,18 @@ This translates to that device is in `SLEEP` and responds to `ALLCALL`
 ```
 I2C>[0x80 0x00 0x31]
 I2C START BIT
-WRITE: 0x80 ACK 
-WRITE: 0x00 ACK 
-WRITE: 0x31 ACK 
+WRITE: 0x80 ACK
+WRITE: 0x00 ACK
+WRITE: 0x31 ACK
 I2C STOP BIT
 I2C>[0x80 0x00 [0x81 rr]
 I2C START BIT
-WRITE: 0x80 ACK 
-WRITE: 0x00 ACK 
+WRITE: 0x80 ACK
+WRITE: 0x00 ACK
 I2C START BIT
-WRITE: 0x81 ACK 
-READ: 0x31 
-READ:  ACK 0x04 
+WRITE: 0x81 ACK
+READ: 0x31
+READ:  ACK 0x04
 NACK
 ```
 
@@ -181,131 +181,141 @@ Start analyzer now, then continue with:
 
 ![Image of: pca9685_pwm_analyse_of_console_session.png](pca9685_pwm_analyse_of_console_session.png)
 
+What's interesting with this set-up/graph:
+
+* The chips *individual* staggering ability (or *phase delay*). See Ch2-3
+* On-setting with period overlap (Ch4)
+
 # The real deal with `ehwe`
 
-Now to our `work-bench` :-)
+The code for this lab is a little more advanced and it's made into a
+optimized driver due to the quite poor performance of `BusPirate` in i2c,
+even in binary mode as when run under `ehwe`.
 
-## Check-out the embedded `C`-code
+The lab will however not dig deeply in the code of the
+work-bench, rather it's command-line interface. All you need to do is to
+set-up the HW-interfacing and compile the code.
+
+Before we continue we'll do a minor change in the HW-interfacing to the PWM
+breakout.
+
+* Currently there's no API transparent way in `ehwe` to control a GPIO-pin
+  for `/OE` and we don't actually need it. So tie that input to `GND`.
+
+* Startup sequence will toggle `BusPirate` Power setting for a short while.
+  This will reset `PCA9685` which in this Lab is an undesired effect as we
+  want the circuit to remember where it were and we want to only add new
+  commands to it for each invocation.
+  Hence, tie VCC of the breakout to an external 5V. (Same source as for
+  powering the `+5V` should be OK).
+
+* BP:s communication interface is `3v3` however and we need a level-shifter.
+  BP has one built-in, but you need the following to make it work:
+   * Tie BP:s `+5V` with `WPU`
+   * Make sure you have the following `CMake` settings:
+   		* `-DBUSPIRATE_I2C_DFLT_ENABLE_PULLUPS=ON`
+		* `-DBUSPIRATE_I2C_DFLT_PON=ON`
+
+
+
+### Check-out the embedded `C`-code
 
 The `work-bench` code resides as usual under `src/embedded` but under the branch
-_**BP_SPI_ADXL345_accelerometer**_
+**BP_i2c_pca9685_pwm**
 
 
-## Configure build and run for test-cases
-
-### Chip-select toggle test
-
-Configure:
+### Configure & build
 
 ```bash
-cmake $(cat embedded/config.txt) \
-    -DCMAKE_BUILD_TYPE=Debug \
-    -DWORKBENCH_TEST_CS=YES \
-    .
+cd src
+cmake $(cat embedded/config.txt) -DCMAKE_BUILD_TYPE=Debug
+make
 ```
 
-Run like:
+Note that the configuration mentioned in the introduction of this section is
+already taken care of but please check it just in case. The wrong
+voltages/pull-up options can break either `BP` or `pwm9685`.
+
+
+### Run
+
+The code for this lab emphasis on transparency and is designed to be able to
+work with any bus-interface. Therefore details about how to run `ehwe` will
+not be covered in this lab. Check the man-page if you need. For `BP` you'd
+probably invoke the lab as follows:
 
 ```bash
-./ehwe -d spi:1:bp:master:/dev/ttyUSB0 -v warning  --
+./ehwe -d i2c:1:bp:master:/dev/ttyUSB0 -v error -- WORK_BENCH_OPTIONS
 ```
 
-You'll need a logic analyzer to see the result of this run.
+*Hint: wrap ehwe invocation in a shell-shript as above and append only the
+work-bench options tho this wrapper*
 
-%%Insert gif here%%
+Options after `--` are sent to the work-bench's `main()` as is and are described
+below. The main program parses the options and interacts directly for each
+option, then exit's. I.e.:
 
-### Read status register `0x80`
+* You can pass the same option several times
+* Order of the options highly matter
+* Append the command `time` before `./ehwe` to get an idea of how
+  options affect the optimization of the driver. The differences are (for
+  BP) quite huge.
 
-This is a simple sanity test to check if we're in contact with ADXL345. It's
-the same test as in the console session above.
+```
+   R    Reset PWM-device
+   i    PWM index to refer to for next-coming options. You may want to use
+        this option several times
+   p    Set PWM at current index and increment index
+   P    Read and print PWM at current index and increment index by one.
+   f    Set PWM-frequency 24-1526 Hz
+   F    Print device PWM-frequency
+   s    Explicitly sync device registers with the driver. This option also
+        enables the optimization (cashing)
+   d    Dump registers in human readable form. Implies s-option
+   D    Dump registers in HEX-form. Implies s-option
+   t    Set a pre-defined PWM test-pattern PWM-0 - PWM-5
+```
 
-
-Configure:
+#### Some examples using BusPirate:
 
 ```bash
-cmake $(cat embedded/config.txt) \
-    -DCMAKE_BUILD_TYPE=Debug \
-    -DWORKBENCH_STATUS_CHECK=YES \
-    .
+time ./ehwe -d i2c:1:bp:master:/dev/ttyUSB0 -v error -- -R
 ```
 
-Run like:
+*Explanation:* Resets device.
 
 ```bash
-./ehwe -d spi:1:bp:master:/dev/ttyUSB0  --
+time ./ehwe -d i2c:1:bp:master:/dev/ttyUSB0 -v error -- \
+    -f50 \
+    -st \
+    -i7 -p 0x100:0x200 \
+    -i0 -PPPPPPPP \
+    -d -D -F
 ```
 
-Contents of the status register `0x80` is printed to stdout like this:
+*Explanation:*
 
-```
-SPI-ADXL345: Read from config register (0x80)
-SPI-ADXL345: Config register (0x80) is: 0xE5
-```
+* Change current PWM-frequency to `50Hz` (from reset-default of `200Hz` if
+  executed after the above invocation).
+* Sync the device, enable cashing optimization and invoke test-pattern for
+  `PWM-0` - `PWM-5`
+* Set `PWM-7` staggered `0x100` from period start and lasting for `0x100`
+  (`0x200`-`0x100`). I.e. duty-cycle is: $0x100/0x1000= 1/16= 6.25\%$
+* Starting from index `0`, print the PWM-settings for 8 PWM:s  -i.e. print
+  settings for `PWM-0` to `PWM-7`.
+* Print registers and PWM frequency in various formats.
 
-If you see `0xE5` - CONGRATZ! All is working. The rest is up to you, but
-next section will demonstrate a cool run with live data.
+Feel free to change the options. Observe the total time printed on stdout
+and patterns on analyzer.
 
+Below is a image of a variation of the options.
 
-### Continuously read live data
+*(Can you figure out which?)*
 
+![Image of: pca968_pwm_changing_frequency.png](pca968_pwm_changing_frequency.png)
 
-Configure:
+* Q: Can you figure out which variation? (*Hint:* order...)
 
-```bash
-cmake $(cat embedded/config.txt) \
-    -DCMAKE_BUILD_TYPE=Debug \
-    -DWORKBENCH_LOOP_MEASURE=YES \
-    .
-```
+* Q: What else can you analyze from the graph? (*Hint:* At least two important
+aspects)
 
-Run like:
-
-```bash
-./ehwe -d spi:1:bp:master:/dev/ttyUSB0  -- -x10
-```
-
-This will run the loop 10 times, or whatever value you enter for the
-`-x`-option.
-
-
-To plot the data in "real-time" and record it simultaneously:
-
-
-```bash
-./ehwe -d spi:1:bp:master:/dev/ttyUSB0  -- -x1000 | \
-	tee /tmp/sensordata.txt | \
-	feedgnuplot  \
-		--stream 0.1 \
-		--xlen=100 \
-		--line \
-		--ylabel="Acceleration (g)" \
-		--legend 0 "X" \
-		--legend 1 "Y" \
-		--legend 2 "Z" \
-		--ymax=350 \
-		--ymin=-350
-```
-
-Browse the data in the recording or make a hard-copy like this:
-
-```bash
-cat /tmp/sensordata.txt | \
-	feedgnuplot  \
-		--line \
-		--ylabel="Acceleration (g)" \
-		--legend 0 "X" \
-		--legend 1 "Y" \
-		--legend 2 "Z" \
-		--ymax=350 \
-		--ymin=-350 \
-		--hardcopy=/tmp/ADXL345_plot.png
-```
-
-The result could look something like this:
-
-<a href="ADXL345_plot.pdf">
-  <img src="ADXL345_plot.png" alt="gnuplot of accelerometer" width=800>
-</a></br>
-
-
-*(Click for full resolution plot)*
