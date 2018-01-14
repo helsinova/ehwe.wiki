@@ -3,8 +3,8 @@
 ## References
 
 * [Adafruit](https://www.adafruit.com/product/815)
-
 * [PCA9685.pdf](https://goo.gl/86SrW3)
+* [BusPirate voltage  tolerance](http://dangerousprototypes.com/docs/Mixed_voltage_interfacing_with_the_Bus_Pirate#5.0volts)
 
 
 ## HW connection
